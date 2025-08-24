@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Insta Clone</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            scrollbar-width: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .container{
+            width: 100dvw;
+            height: 100dvh;
+            background-color: aquamarine;
+            display: flex;
+        }
+        .left-bar {
+            width: 20%;
+            height: 100dvh;
+            background-color: rgb(16, 16, 16);
+            display: flex; 
+            flex-direction: column;
+            justify-content: flex-end;
+            border-right: 1px solid #504949;
+            /* position: fixed; */
+        }
+        .head{
+            color: white;
+            padding: 30px;
+            font-size: 40px;
+            font-family: Billabong;
+        }
+        .items{
+            padding: 15px;
+            display: grid;
+            grid-template-columns: auto 1fr; 
+            gap: 35px 25px;
+            align-items: center;
+        }
+        .items i {
+            font-size: 20px;
+            color: white;
+        }
+        .items span {
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+        }
+        .items span:hover,
+        .items i:hover {
+            color: #a8a8a8; 
+        }
+        .post{
+            width: 55%;
+            height: 100dvh;
+            background-color: black;
+            overflow-y: scroll;
+        }
+        .story{
+            width: 100%;
+            height: 18dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .stories{
+            display: flex;
+            gap: 15px;
+            overflow: scroll;
+        }
+        .profile img{
+            width: 60px;
+            height: 60px;
+            background-image: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+            padding: 3px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .profile p{
+            color: white;
+            margin-left: 12px;
+        }
+        .mainpost{
+            width:100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            padding:20px;
+        }
+        .card{
+            width:70%;
+            background-color:#111;
+            border:1px solid #333;
+            border-radius:10px;
+            overflow:hidden;
+            margin-bottom:20px;
+        }
+        .card-header{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:10px;
+        }
+        .card-header img{
+            width:40px;
+            height:40px;
+            border-radius:50%;
+        }
+        .card-header span{
+            color:white;
+            font-weight:bold;
+        }
+        .card-header small{
+            color:gray;
+            font-size:14px;
+        }
+        .card-img{
+            width:100%;
+            max-height:500px;
+            display:flex;
+            justify-content:center;
+            background:#000;
+        }
+        .card-img img{
+            width:100%;
+            object-fit:cover;
+        }
+        .card-actions{
+            padding:10px;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .card-actions i{
+            cursor:pointer;
+        }
+        .card-actions-left{
+            display:flex;
+            gap:15px;
+        }
+        .card-body{
+            padding:0 10px 10px 10px;
+            color:white;
+        }
+        .card-body p{
+            margin:5px 0;
+        }
+        .suggestions{
+            width: 25%;
+            height: 100dvh;
+            background-color: #000;
+            color:white;
+            padding:20px;
+            overflow:auto;
+        }
+        .suggestions .user{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin-bottom:20px;
+        }
+        .suggestions .user img{
+            width:50px;
+            height:50px;
+            border-radius:50%;
+        }
+        .suggestions .user p{
+            margin:0;
+        }
+        .suggestions .title{
+            color:gray;
+            font-size:14px;
+            margin-bottom:15px;
+        }
+        .suggestions .sugg{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+        .suggestions .sugg-item{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .suggestions .sugg-item img{
+            width:40px;
+            height:40px;
+            border-radius:50%;
+        }
+        .suggestions .sugg-info p{
+            margin:0;
+        }
+        .follow-btn{
+            color:#1da1f2;
+            font-size:14px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-bar">
+            <div class="head">Instagram</div>
+            <div class="items">
+                <i class="fa-solid fa-house"></i><span>Home</span>
+                <i class="fa-solid fa-magnifying-glass"></i><span>Search</span>
+                <i class="fa-regular fa-compass"></i><span>Explore</span>
+                <i class="fa-solid fa-clapperboard"></i><span>Reels</span>
+                <i class="fa-solid fa-comment-dots"></i><span>Messages</span>
+                <i class="fa-regular fa-heart"></i><span>Notifications</span>
+                <i class="fa-regular fa-square-plus"></i><span>Create</span>
+                <i class="fa-regular fa-circle-user"></i><span>Profile</span>
+                <i class="fa-solid fa-bars"></i><span>More</span>
+                <i class="fa-solid fa-table-cells-large"></i><span>From Meta</span>
+            </div>
+        </div> 
+        <div class="post">
+            <div class="story">
+                <div class="stories">
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Kittu</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Pavan</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Rakesh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Ashok</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg" alt="">
+                        <p>Suresh</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mainpost">
+                <div class="card">
+                    <div class="card-header">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg">
+                        <span>sreenidhi_photography_club</span>
+                        <small>• 45m</small>
+                    </div>
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/51/d8/3e/51d83e1882031f173b05755726fe80bd.jpg">
+                    </div>
+                    <div class="card-actions">
+                        <div class="card-actions-left">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-regular fa-comment"></i>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <i class="fa-regular fa-bookmark"></i>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-weight:bold;">128 likes</p>
+                        <p><span style="font-weight:bold;">sreenidhi_photography_club</span> Graduation moments 🎓✨</p>
+                        <p style="color:gray;font-size:14px;">View all 12 comments</p>
+                    </div>
+                    <div class="card-header">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg">
+                        <span>sreenidhi_photography_club</span>
+                        <small>• 45m</small>
+                    </div>
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/51/d8/3e/51d83e1882031f173b05755726fe80bd.jpg">
+                    </div>
+                    <div class="card-actions">
+                        <div class="card-actions-left">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-regular fa-comment"></i>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <i class="fa-regular fa-bookmark"></i>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-weight:bold;">128 likes</p>
+                        <p><span style="font-weight:bold;">sreenidhi_photography_club</span> Graduation moments 🎓✨</p>
+                        <p style="color:gray;font-size:14px;">View all 12 comments</p>
+                    </div>
+                    <div class="card-header">
+                        <img src="https://i.pinimg.com/736x/4c/00/2a/4c002a9f9a5b2bbe84b688afb044accb.jpg">
+                        <span>sreenidhi_photography_club</span>
+                        <small>• 45m</small>
+                    </div>
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/51/d8/3e/51d83e1882031f173b05755726fe80bd.jpg">
+                    </div>
+                    <div class="card-actions">
+                        <div class="card-actions-left">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-regular fa-comment"></i>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <i class="fa-regular fa-bookmark"></i>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-weight:bold;">128 likes</p>
+                        <p><span style="font-weight:bold;">sreenidhi_photography_club</span> Graduation moments 🎓✨</p>
+                        <p style="color:gray;font-size:14px;">View all 12 comments</p>
+                    </div>
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/51/d8/3e/51d83e1882031f173b05755726fe80bd.jpg">
+                    </div>
+                    <div class="card-actions">
+                        <div class="card-actions-left">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-regular fa-comment"></i>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <i class="fa-regular fa-bookmark"></i>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-weight:bold;">128 likes</p>
+                        <p><span style="font-weight:bold;">sreenidhi_photography_club</span> Graduation moments 🎓✨</p>
+                        <p style="color:gray;font-size:14px;">View all 12 comments</p>
+                    </div>
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/51/d8/3e/51d83e1882031f173b05755726fe80bd.jpg">
+                    </div>
+                    <div class="card-actions">
+                        <div class="card-actions-left">
+                            <i class="fa-regular fa-heart"></i>
+                            <i class="fa-regular fa-comment"></i>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <i class="fa-regular fa-bookmark"></i>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-weight:bold;">128 likes</p>
+                        <p><span style="font-weight:bold;">sreenidhi_photography_club</span> Graduation moments 🎓✨</p>
+                        <p style="color:gray;font-size:14px;">View all 12 comments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="suggestions">
+            <div class="user">
+                <img src="https://i.pinimg.com/736x/b5/6c/d2/b56cd20bf4f1bc58d5e24cb669cf69e6.jpg">
+                <div>
+                    <p style="font-weight:bold;">kittu_1912</p>
+                    <p style="color:gray;font-size:14px;">Kittu</p>
+                </div>
+            </div>
+            <p class="title">Suggested for you</p>
+            <div class="sugg">
+                <div class="sugg-item">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://i.pinimg.com/736x/b5/6c/d2/b56cd20bf4f1bc58d5e24cb669cf69e6.jpg">
+                        <div class="sugg-info">
+                            <p style="font-size:14px;font-weight:bold;">vascodigama00</p>
+                            <p style="font-size:12px;color:gray;">Followed by mr.na_win__</p>
+                        </div>
+                    </div>
+                    <span class="follow-btn">Follow</span>
+                </div>
+                <div class="sugg-item">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://i.pinimg.com/736x/b5/6c/d2/b56cd20bf4f1bc58d5e24cb669cf69e6.jpg">
+                        <div class="sugg-info">
+                            <p style="font-size:14px;font-weight:bold;">coolg_irl1920</p>
+                            <p style="font-size:12px;color:gray;">Suggested for you</p>
+                        </div>
+                    </div>
+                    <span class="follow-btn">Follow</span>
+                </div>
+                <div class="sugg-item">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://i.pinimg.com/736x/b5/6c/d2/b56cd20bf4f1bc58d5e24cb669cf69e6.jpg">
+                        <div class="sugg-info">
+                            <p style="font-size:14px;font-weight:bold;">x_93_criminal</p>
+                            <p style="font-size:12px;color:gray;">Followed by karthik_bijunuri</p>
+                        </div>
+                    </div>
+                    <span class="follow-btn">Follow</span>
+                </div>
+                <div class="sugg-item">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://i.pinimg.com/736x/b5/6c/d2/b56cd20bf4f1bc58d5e24cb669cf69e6.jpg">
+                        <div class="sugg-info">
+                            <p style="font-size:14px;font-weight:bold;">ba.Iraj7038</p>
+                            <p style="font-size:12px;color:gray;">Followed by maheshpalepu170</p>
+                        </div>
+                    </div>
+                    <span class="follow-btn">Follow</span>
+                </div>
+                <div class="sugg-item">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <img src="https://i.pinimg.com/736x/b5/6c/d2/b56cd20bf4f1bc58d5e24cb669cf69e6.jpg">
+                        <div class="sugg-info">
+                            <p style="font-size:14px;font-weight:bold;">cute_butterfly_163</p>
+                            <p style="font-size:12px;color:gray;">Followed by veltoorianjaneyulu</p>
+                        </div>
+                    </div>
+                    <span class="follow-btn">Follow</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
